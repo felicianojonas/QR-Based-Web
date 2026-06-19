@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalterMart - Customer List</title>
+  <link rel="stylesheet" href="Dashboard.css" />
+  <link rel="stylesheet" href="LogsTable.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon-sm">
+          <span class="blue-heart-sm"></span>
+          <span class="red-heart-sm"></span>
+        </div>
+        <h2>WalterMart</h2>
+      </div>
+
+      <nav class="sidebar-menu">
+        <span class="menu-category">DASHBOARDS</span>
+        <a href="Dashboard.html" class="menu-item">Dashboard Overview</a>
+        <a href="#" class="menu-item">Live Parking Map</a>
+
+        <span class="menu-category">ADMINISTRATION</span>
+        <a href="UserList.html" class="menu-item">User List</a>
+        <a href="CustomerList.html" class="menu-item active">Customer List</a>
+        <a href="RecordLogs.html" class="menu-item">Record Logs</a>
+        <a href="Settings.html" class="menu-item">Settings</a>
+      </nav>
+
+      <button class="btn-signout" onclick="window.location.href='LogInScreen.html';">SIGN OUT</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <header class="content-header">
+        <div class="header-title">
+          <h1>CUSTOMER LIST</h1>
+          <p>Loading...</p>
+        </div>
+      </header>
+
+      <div class="table-card">
+        
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Search by name or plate number..." />
+          </div>
+          
+          <div class="sort-box">
+            <label>Sort:</label>
+            <select class="dropdown-select-logs" id="sort-select">
+              <option value="default">Default</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="date-newest">Date (Newest)</option>
+              <option value="date-oldest">Date (Oldest)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="logs-table">
+            <thead>
+              <tr>
+                <th>USER NAME</th>
+                <th>CONTACT NUMBER</th>
+                <th>VEHICLE PLATE NUMBER</th>
+                <th>DATE REGISTERED</th>
+              </tr>
+            </thead>
+            <tbody id="customer-table-body">
+              <tr><td colspan="4">Loading customers...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="CustomerList.js"></script>
+</body>
+</html>

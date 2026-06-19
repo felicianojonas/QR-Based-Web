@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalterMart - Login</title>
+  <link rel="stylesheet" href="LogInScreen.css" />
+</head>
+<body>  
+  <div class="login-page">
+    <div class="bg-shape bg-circle-outline"></div>
+    <div class="bg-shape bg-circle-fill"></div>
+    <div class="bg-shape bg-square"></div>
+    <div class="bg-shape bg-diagonal"></div>
+    
+    <div class="login-card">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <span class="blue-heart"></span>
+          <span class="red-heart"></span>
+        </div>
+        <h1>WalterMart</h1>
+      </div>
+      
+      <div class="login-form">
+        <input type="text" id="employeeid-input" placeholder="Employee ID" required />
+        <input type="password" id="password-input" placeholder="Password" required />
+        <p id="error-msg" style="color:red; font-size:0.85rem; display:none;"></p>
+        <a href="ForgotPass.html" class="forgot-link">Forgot your password?</a>
+        <button id="login-btn">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="LogInScreen.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalterMart - Settings</title>
+  <link rel="stylesheet" href="Dashboard.css" />
+  <link rel="stylesheet" href="Settings.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon-sm">
+          <span class="blue-heart-sm"></span>
+          <span class="red-heart-sm"></span>
+        </div>
+        <h2>WalterMart</h2>
+      </div>
+
+      <nav class="sidebar-menu">
+        <span class="menu-category">DASHBOARDS</span>
+        <a href="Dashboard.html" class="menu-item">Dashboard Overview</a>
+        <a href="#" class="menu-item">Live Parking Map</a>
+
+        <span class="menu-category">ADMINISTRATION</span>
+        <a href="UserList.html" class="menu-item">User List</a>
+        <a href="CustomerList.html" class="menu-item">Customer List</a>
+        <a href="RecordLogs.html" class="menu-item">Record Logs</a>
+        <a href="Settings.html" class="menu-item active">Settings</a>
+      </nav>
+
+      <button class="btn-signout" id="signout-btn">SIGN OUT</button>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+      
+      <!-- First login banner -->
+      <div id="first-login-banner" style="display:none; background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:12px 20px; margin-bottom:20px; color:#856404;">
+        ⚠️ You're using a default password. Please change it before continuing.
+      </div>
+
+      <!-- TOP HEADER -->
+      <header class="content-header settings-header-row">
+        <div class="header-title">
+          <h1>SETTINGS</h1>
+          <p>Change it to your preference</p>
+        </div>
+        <div class="profile-meta-widget">
+          <span id="profile-name">Loading...</span>
+          <div class="widget-avatar">👤</div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: ACCOUNT DETAILS -->
+      <h3 class="section-group-title">Account Details</h3>
+      <p class="section-group-subtitle">Manage your profile details</p>
+
+      <div class="settings-row flex-row-wrap">
+        
+        <!-- Password Form Box -->
+        <div class="settings-card flex-2">
+          <div class="card-header-action">
+            <h3>Password</h3>
+            <button class="text-action-btn" id="save-password-btn">Save</button>
+          </div>
+          <div class="settings-form">
+            <span class="form-context-header">CHANGE PASSWORD</span>
+            
+            <p id="password-error" style="color:red; font-size:0.85rem; display:none; margin:8px 0;"></p>
+            <p id="password-success" style="color:green; font-size:0.85rem; display:none; margin:8px 0;"></p>
+
+            <div class="settings-input-wrapper">
+              <label>CURRENT PASSWORD</label>
+              <div class="password-field-container">
+                <input type="password" id="current-password" placeholder="Current Password" />
+                <span class="visibility-eye">👁️</span>
+              </div>
+            </div>
+
+            <div class="settings-input-wrapper">
+              <label>NEW PASSWORD</label>
+              <div class="password-field-container">
+                <input type="password" id="new-password" placeholder="New Password" />
+                <span class="visibility-eye">👁️</span>
+              </div>
+            </div>
+
+            <div class="settings-input-wrapper">
+              <label>CONFIRM NEW PASSWORD</label>
+              <div class="password-field-container">
+                <input type="password" id="confirm-password" placeholder="Confirm New Password" />
+                <span class="visibility-eye">👁️</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Photo Selection Box -->
+        <div class="settings-card flex-1">
+          <div class="card-header-action">
+            <h3>Profile Photo</h3>
+            <button class="text-action-btn">Update</button>
+          </div>
+          <div class="avatar-selection-gallery">
+            <div class="avatar-option-circle select-gallery-icon">🖼️</div>
+            <div class="avatar-option-circle active-avatar">👤</div>
+            <div class="avatar-option-circle select-camera-icon">📷</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: APPEARANCE -->
+      <h3 class="section-group-title spacing-top">Appearance</h3>
+      <p class="section-group-subtitle">Adjust visuals to your preference</p>
+
+      <div class="settings-card long-card">
+        <h4 class="card-inner-subtitle">Preference mode</h4>
+        
+        <div class="modes-flex-container">
+          <label class="mode-card-wrapper">
+            <input type="radio" name="preferenceMode" checked />
+            <div class="mode-mockup-window light-mock">
+              <div class="mock-sidebar"></div>
+              <div class="mock-workspace">
+                <div class="mock-dot blue-dot"></div>
+                <div class="mock-dot blue-dot right"></div>
+                <div class="mock-hero-box"></div>
+              </div>
+            </div>
+            <div class="mode-label-row">
+              <span class="radio-indicator"></span>
+              Light mode
+            </div>
+          </label>
+
+          <label class="mode-card-wrapper">
+            <input type="radio" name="preferenceMode" />
+            <div class="mode-mockup-window dark-mock">
+              <div class="mock-sidebar"></div>
+              <div class="mock-workspace">
+                <div class="mock-dot blue-dot"></div>
+                <div class="mock-dot blue-dot right"></div>
+                <div class="mock-hero-box"></div>
+              </div>
+            </div>
+            <div class="mode-label-row">
+              <span class="radio-indicator"></span>
+              Dark Mode
+            </div>
+          </label>
+        </div>
+
+        <div class="accessibility-controls-grid">
+          <div class="control-box">
+            <label>Font Style</label>
+            <select><option>Poppins</option></select>
+          </div>
+          <div class="control-box">
+            <label>Font Size</label>
+            <input type="text" value="16 px" readonly />
+          </div>
+          <div class="control-box">
+            <label>Zoom Display</label>
+            <select><option>100% (normal)</option></select>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="Settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalterMart - User List</title>
+  <link rel="stylesheet" href="Dashboard.css" />
+  <link rel="stylesheet" href="UserManagement.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon-sm">
+          <span class="blue-heart-sm"></span>
+          <span class="red-heart-sm"></span>
+        </div>
+        <h2>WalterMart</h2>
+      </div>
+
+      <nav class="sidebar-menu">
+        <span class="menu-category">DASHBOARDS</span>
+        <a href="Dashboard.html" class="menu-item">Dashboard Overview</a>
+        <a href="#" class="menu-item">Live Parking Map</a>
+
+        <span class="menu-category">ADMINISTRATION</span>
+        <a href="UserList.html" class="menu-item active">User List</a>
+        <a href="CustomerList.html" class="menu-item">Customer List</a>
+        <a href="RecordLogs.html" class="menu-item">Record Logs</a>
+        <a href="Settings.html" class="menu-item">Settings</a>
+      </nav>
+
+      <button class="btn-signout" id="signout-btn">SIGN OUT</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <header class="content-header font-header-row">
+        <div class="header-title">
+          <h1>USER LIST</h1>
+          <p id="user-count">Loading...</p>
+        </div>
+        <button class="btn-add-user" id="add-user-btn" style="display:none;">+ Add User</button>
+      </header>
+
+      <div class="summary-cards-row">
+        <div class="stat-card">
+          <span class="stat-title">USER</span>
+          <span class="stat-value" id="stat-total">—</span>
+          <span class="stat-subtitle">Active accounts</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">ACTIVE NOW</span>
+          <span class="stat-value" id="stat-active">—</span>
+          <span class="stat-subtitle">Logged in today</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">SUPERVISORS</span>
+          <span class="stat-value" id="stat-supervisors">—</span>
+          <span class="stat-subtitle">Total supervisors</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        
+        <div class="user-filter-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Search by name or ID..." />
+          </div>
+        </div>
+
+        <div class="segment-sort-row">
+          <div class="role-pills">
+            <button class="pill-btn active" data-role="all">All</button>
+            <button class="pill-btn" data-role="supervisor">Supervisors</button>
+            <button class="pill-btn" data-role="staff">Staff</button>
+          </div>
+          <div class="sort-box">
+            <label>Sort:</label>
+            <select class="dropdown-select-users" id="sort-select">
+              <option value="default">Default</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>EMPLOYEE NAME</th>
+                <th>EMPLOYEE ID</th>
+                <th>ROLE</th>
+                <th>STATUS</th>
+                <th>LAST LOGGED IN</th>
+                <th style="text-align: center;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="user-table-body">
+              <tr><td colspan="6">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ADD USER MODAL -->
+    <div id="add-user-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+      <div style="background:#fff; border-radius:12px; padding:32px; width:420px; max-width:90%;">
+        <h2 style="margin-bottom:20px;">Add New User</h2>
+
+        <label style="display:block; margin-bottom:6px; font-weight:600;">Full Name</label>
+        <input id="new-name" type="text" placeholder="e.g. Juan Dela Cruz"
+          style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;" />
+
+        <label style="display:block; margin-bottom:6px; font-weight:600;">Employee ID</label>
+        <input id="new-empid" type="text" placeholder="e.g. EMP-00123"
+          style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;" />
+
+        <label style="display:block; margin-bottom:6px; font-weight:600;">Email</label>
+        <input id="new-email" type="email" placeholder="e.g. juan@waltermart.com"
+          style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;" />
+
+        <label style="display:block; margin-bottom:6px; font-weight:600;">Role</label>
+        <select id="new-role"
+          style="width:100%; padding:10px; margin-bottom:8px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;">
+          <option value="staff">Staff</option>
+          <option value="supervisor">Supervisor</option>
+        </select>
+
+        <p style="font-size:0.8rem; color:#888; margin-bottom:20px;">
+          Default password: <strong>Waltermart@1234</strong> — staff must change this on first login.
+        </p>
+
+        <p id="modal-error" style="color:red; font-size:0.85rem; margin-bottom:12px; display:none;"></p>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button id="cancel-modal-btn"
+            style="padding:10px 20px; border:1px solid #ccc; border-radius:8px; background:#fff; cursor:pointer;">
+            Cancel
+          </button>
+          <button id="confirm-add-btn"
+            style="padding:10px 20px; border:none; border-radius:8px; background:#1a73e8; color:#fff; font-weight:600; cursor:pointer;">
+            Create Account
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="UserList.js"></script>
+</body>
+</html>

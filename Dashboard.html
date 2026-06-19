@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalterMart - Parking Analytics Dashboard</title>
+  <link rel="stylesheet" href="Dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <!-- Logo construction matching your custom CSS shapes -->
+        <div class="logo-icon-sm">
+          <span class="blue-heart-sm"></span>
+          <span class="red-heart-sm"></span>
+        </div>
+        <h2>WalterMart</h2>
+      </div>
+
+        <nav class="sidebar-menu">
+            <span class="menu-category">DASHBOARDS</span>
+            <!-- The active class stays on Dashboard Overview -->
+            <a href="Dashboard.html" class="menu-item active">Dashboard Overview</a>
+            <a href="#" class="menu-item">Live Parking Map</a>
+
+            <span class="menu-category">ADMINISTRATION</span>
+            <a href="UserList.html" class="menu-item">User List</a>
+            <a href="CustomerList.html" class="menu-item">Customer List</a>
+            <a href="RecordLogs.html" class="menu-item">Record Logs</a>
+            <a href="Settings.html" class="menu-item">Settings</a>
+        </nav>
+
+      <!-- Sign Out button redirects back to Login screen -->
+      <button class="btn-signout" onclick="window.location.href='LogInScreen.html';">SIGN OUT</button>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+      
+      <!-- TOP HEADER -->
+      <header class="content-header">
+        <div class="header-title">
+          <h1>PARKING ANALYTICS</h1>
+          <p>Real-time overview • Today | April 26, 2026</p>
+        </div>
+        <div class="user-profile">
+          <span>Dauma, Jasmine</span>
+          <div class="profile-avatar"></div>
+        </div>
+      </header>
+
+      <!-- ANALYTICS CARDS GRID GRID -->
+      <div class="dashboard-grid">
+        
+        <!-- Peak Hour Trends -->
+        <div class="card grid-span-left">
+          <div class="card-header">
+            <div>
+              <h3>Peak Hour Trends</h3>
+              <p>Vehicle entries across the day</p>
+            </div>
+            <select class="dropdown-select"><option>Daily</option></select>
+          </div>
+          <div class="placeholder-chart graphic-trend-1"></div>
+        </div>
+
+        <!-- Occupancy Rate -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Occupancy Rate</h3>
+              <p>Current status across all parking slots</p>
+            </div>
+            <select class="dropdown-select"><option>Daily</option></select>
+          </div>
+          <div class="occupancy-container">
+            <div class="donut-chart-mock">83%<br><span>Occupied</span></div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="dot blue"></i> Occupied</span>
+              <span class="legend-item"><i class="dot green"></i> Vacant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turnover Rate -->
+        <div class="card grid-span-left">
+          <div class="card-header">
+            <div>
+              <h3>Turnover rate</h3>
+              <p>Spaces vacated and filled across the day</p>
+            </div>
+            <select class="dropdown-select"><option>Daily</option></select>
+          </div>
+          <div class="placeholder-chart graphic-trend-2"></div>
+        </div>
+
+        <!-- Free Parking Stats -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Free Parking Stats</h3>
+              <p>All slots free for customers</p>
+            </div>
+          </div>
+          <div class="stats-tabs">
+            <button class="tab-btn active">Front (15)</button>
+            <button class="tab-btn">Side (120)</button>
+            <button class="tab-btn">Back (75)</button>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">AVAILABLE</span>
+              <span class="stat-number">15</span>
+              <span class="stat-unit">SLOTS</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">OCCUPIED</span>
+              <span class="stat-number">35</span>
+              <span class="stat-unit">SLOTS</span>
+            </div>
+          </div>
+          <p class="total-slots">Total Parking Slots <span>212 Slots</span></p>
+        </div>
+
+        <!-- Parking Slot Alerts -->
+        <div class="card grid-full-width">
+          <div class="card-header">
+            <div>
+              <h3>Parking Slot Alerts</h3>
+              <p>Real-time reports from the parking system</p>
+            </div>
+          </div>
+          <div class="alerts-container">
+            <div class="alert-banner">
+              <span class="alert-icon">!</span>
+              <p><strong>Sensor Alert - Front Parking #5</strong><br>Vehicle detected Parking not yet confirmed by the driver.</p>
+            </div>
+            <div class="alert-banner">
+              <span class="alert-icon">!</span>
+              <p><strong>Sensor Alert - Front Parking #2</strong><br>Vehicle detected Parking not yet confirmed by the driver.</p>
+            </div>
+            <div class="alert-banner">
+              <span class="alert-icon">!</span>
+              <p><strong>Sensor Alert - Front Parking #9</strong><br>Vehicle detected Parking not yet confirmed by the driver.</p>
+            </div>
+            <button class="btn-view-all">VIEW ALL >></button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

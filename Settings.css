@@ -1,0 +1,297 @@
+.settings-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-meta-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.widget-avatar {
+  width: 24px;
+  height: 24px;
+  background: #edf2f7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.section-group-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+.section-group-title.spacing-top {
+  margin-top: 24px;
+}
+
+.section-group-subtitle {
+  font-size: 11px;
+  color: #718096;
+  margin: 2px 0 16px 0;
+}
+
+/* Card Block System Grid */
+.flex-row-wrap {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.flex-2 { flex: 2; min-width: 320px; }
+.flex-1 { flex: 1; min-width: 240px; }
+
+.settings-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.card-header-action h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.text-action-btn {
+  background: none;
+  border: none;
+  color: #0076ff;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Input Fields Structure */
+.form-context-header {
+  font-size: 10px;
+  font-weight: 700;
+  color: #718096;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.settings-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.settings-input-wrapper label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.password-field-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-field-container input {
+  width: 100%;
+  height: 36px;
+  padding: 0 35px 0 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  color: #2d3748;
+}
+
+.visibility-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 12px;
+  color: #a0aec0;
+}
+
+/* Profile Photo Section */
+.avatar-selection-gallery {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-grow: 1;
+  padding: 20px 0;
+}
+
+.avatar-option-circle {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #edf2f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border: 2px solid transparent;
+}
+
+.avatar-option-circle.active-avatar {
+  width: 65px;
+  height: 65px;
+  background: #2d3748;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.avatar-option-circle.select-gallery-icon,
+.avatar-option-circle.select-camera-icon {
+  background: #cbd5e0;
+  color: #718096;
+}
+
+/* Preference Display Modes Mockups */
+.card-inner-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 14px 0;
+}
+
+.modes-flex-container {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.mode-card-wrapper {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mode-card-wrapper input[type="radio"] {
+  display: none;
+}
+
+.mode-mockup-window {
+  width: 220px;
+  height: 135px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e0;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Light Mode Representation Elements */
+.light-mock { background: #f7fafc; }
+.light-mock .mock-sidebar { width: 50px; background: #edf2f7; border-right: 1px solid #e2e8f0; }
+.light-mock .mock-workspace { flex-grow: 1; padding: 10px; position: relative; }
+.light-mock .mock-hero-box { width: 100%; height: 75px; background: #e2e8f0; border-radius: 4px; margin-top: 15px; }
+
+/* Dark Mode Representation Elements */
+.dark-mock { background: #4a5568; }
+.dark-mock .mock-sidebar { width: 50px; background: #2d3748; }
+.dark-mock .mock-workspace { flex-grow: 1; padding: 10px; position: relative; }
+.dark-mock .mock-hero-box { width: 100%; height: 75px; background: #718096; border-radius: 4px; margin-top: 15px; }
+
+.mock-dot { width: 10px; height: 10px; background: #0076ff; border-radius: 50%; display: inline-block; }
+.mock-dot.right { position: absolute; right: 10px; top: 10px; }
+
+/* Active Custom Target Blueprint Highlights Ring */
+.mode-card-wrapper input[type="radio"]:checked + .mode-mockup-window {
+  border-color: #0076ff;
+  box-shadow: 0 0 0 1px #0076ff;
+}
+
+.mode-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.radio-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e0;
+  display: inline-block;
+  position: relative;
+}
+
+.mode-card-wrapper input[type="radio"]:checked ~ .mode-label-row .radio-indicator {
+  border-color: #0076ff;
+}
+
+.mode-card-wrapper input[type="radio"]:checked ~ .mode-label-row .radio-indicator::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #0076ff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Accessibility Settings Selection Layout */
+.accessibility-controls-grid {
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid #edf2f7;
+  padding-top: 16px;
+}
+
+.control-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-box label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a5568;
+}
+
+.control-box select,
+.control-box input {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 18px;
+  border: 1px solid #cbd5e0;
+  font-size: 12px;
+  color: #2d3748;
+  background-color: #ffffff;
+  outline: none;
+}

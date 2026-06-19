@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalterMart - Record Logs</title>
+  <!-- Reuses layout structure components -->
+  <link rel="stylesheet" href="Dashboard.css" />
+  <!-- Controls layout specifications for the records page -->
+  <link rel="stylesheet" href="LogsTable.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon-sm">
+          <span class="blue-heart-sm"></span>
+          <span class="red-heart-sm"></span>
+        </div>
+        <h2>WalterMart</h2>
+      </div>
+
+    <nav class="sidebar-menu">
+        <span class="menu-category">DASHBOARDS</span>
+        <!-- FIX: Added Dashboard.html here so you can go back -->
+        <a href="Dashboard.html" class="menu-item">Dashboard Overview</a>
+        <a href="#" class="menu-item">Live Parking Map</a>
+
+        <span class="menu-category">ADMINISTRATION</span>
+        <a href="UserList.html" class="menu-item">User List</a>
+        <a href="CustomerList.html" class="menu-item">Customer List</a>
+        <a href="RecordLogs.html" class="menu-item active">Record Logs</a>
+        <a href="Settings.html" class="menu-item">Settings</a>
+    </nav>
+
+      <button class="btn-signout" onclick="window.location.href='LogInScreen.html';">SIGN OUT</button>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+      
+      <!-- TOP HEADER -->
+      <header class="content-header">
+        <div class="header-title">
+          <h1>RECORD LOGS</h1>
+          <p>Parking History</p>
+        </div>
+      </header>
+
+      <!-- DATA MANAGEMENT WRAPPER -->
+      <div class="table-card">
+        
+        <!-- Search and Sort Filters Bar -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search ..." />
+          </div>
+          
+          <div class="sort-box">
+            <label>Sort:</label>
+            <select class="dropdown-select-logs">
+              <option>Default</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Data Presentation Matrix -->
+        <div class="table-responsive">
+          <table class="logs-table">
+            <thead>
+              <tr>
+                <th>LOG ID</th>
+                <th>CUSTOMER</th>
+                <th>PARKING LOT</th>
+                <th>DATE</th>
+                <th>TIME IN</th>
+                <th>TIME OUT</th>
+                <th>TOTAL TIME</th>
+              </tr>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
